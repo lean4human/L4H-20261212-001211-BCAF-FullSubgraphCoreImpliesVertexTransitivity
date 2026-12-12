@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness entails a vertex and admits the connected graph of order one.",
+      "clause": "graph-domain",
+      "conclusion": "The remaining implication is asserted on this entire graph class.",
+      "definitions": "SimpleGraph represents undirected adjacency by symmetry and excludes loops by irreflexivity.",
+      "dependencies": "The first paragraph on page one specifies this domain. The formal carrier uses Mathlib SimpleGraph and Connected.",
+      "hypotheses": "Finite specifies finite order, and the first implication restricts the claim to connected graphs.",
+      "nonvacuity": "The graph with one vertex belongs to the graph class and its only vertex maximizes the count.",
+      "quantifiers": "The outer quantifiers range over finite vertex types in the base universe and simple graphs on each type. Relabeling on a finite ordinal represents every ordinary finite graph.",
+      "scope_and_credit": "Pandey and Patra set the graph convention once for the paper and use it in Question 3.27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A connected singleton through the vertex qualifies, as does the full graph when the ambient graph is connected.",
+      "clause": "subgraph-count",
+      "conclusion": "The resulting natural number is the number of connected subgraphs containing the chosen vertex.",
+      "definitions": "Each subgraph has its own vertex and edge sets. The subtype requires connectedness and containment of the selected vertex.",
+      "dependencies": "Definition 3.23 supplies the count, and the proof of Theorem 3.26 transports the vertex and edge sets of each counted subgraph separately.",
+      "hypotheses": "Finite ambient vertex and edge sets give a finite subtype, so the natural cardinality is the intended ordinary finite count.",
+      "nonvacuity": "The singleton provides an inhabitant of the counted subtype for every chosen vertex.",
+      "quantifiers": "For every ambient vertex the counted subtype ranges over all actual subgraphs meeting both predicates.",
+      "scope_and_credit": "The counted quantity is the subgraph number introduced by Pandey and Patra in Definition 3.23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton needs zero edges, and connected larger subgraphs may use any permitted connected edge choice.",
+      "clause": "counting-convention",
+      "conclusion": "Different edge choices on the same vertices give distinct elements of the counted subtype.",
+      "definitions": "A Mathlib subgraph stores its own adjacency relation on its chosen vertices, subject to the ambient adjacency relation.",
+      "dependencies": "The source proof of Theorem 3.26 specifies both the vertices and the edges of each transported subgraph.",
+      "hypotheses": "The chosen vertex belongs to the subgraph and connectedness is checked using the subgraph edges.",
+      "nonvacuity": "On a triangle the triangle and its three spanning paths are distinct connected subgraphs with the same three vertices.",
+      "quantifiers": "At a fixed vertex, every admissible pair of a subgraph vertex set and its edge set contributes exactly once.",
+      "scope_and_credit": "The frozen assumptions spell out the actual subgraph counting convention of Definition 3.23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a singleton the sole comparison is reflexive and its vertex is included.",
+      "clause": "core-definition",
+      "conclusion": "Membership requires a count at least as large as every other vertex count, including all ties.",
+      "definitions": "The comparison in the set comprehension defines all maximizers of the natural connected subgraph count.",
+      "dependencies": "The comprehension uses the ordinary order on natural numbers to implement Definition 3.23.",
+      "hypotheses": "The finite connected graph provides a finite nonempty domain on which the count attains its maximum.",
+      "nonvacuity": "A maximum exists on the finite nonempty domain, giving at least one element of the core.",
+      "quantifiers": "The set tests each candidate vertex against every vertex of the same graph.",
+      "scope_and_credit": "The set of all vertices attaining the maximum is the subgraph core named by Pandey and Patra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any finite order permitted by connectedness remains in scope, including a singleton with a full core.",
+      "clause": "full-core-premise",
+      "conclusion": "Question 3.27 asks for vertex transitivity as the consequence of the full core premise.",
+      "definitions": "Set.univ is the full vertex set. Both orders of each pair of comparisons give equality of counts.",
+      "dependencies": "Question 3.27 supplies the premise and Definition 3.23 identifies the subgraph core used there.",
+      "hypotheses": "The second implication assumes the whole vertex set is the core, in addition to the finite connected simple graph domain.",
+      "nonvacuity": "The complete graph on two vertices has a full core since each vertex lies in a singleton and the edge subgraph.",
+      "quantifiers": "Every vertex satisfies the core membership comparison against all vertices under the set equality.",
+      "scope_and_credit": "Pandey and Patra posed this direction separately in Question 3.27. Theorem 3.26 establishes the reverse implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An equal pair uses the identity automorphism. The identity also handles the connected singleton.",
+      "clause": "vertex-transitivity",
+      "conclusion": "The chosen automorphism sends the first vertex to the second, giving the exact transitivity condition.",
+      "definitions": "A graph isomorphism from the ambient graph to itself is a bijection of vertices preserving and reflecting adjacency.",
+      "dependencies": "Question 3.27 uses vertex transitivity and Theorem 3.26 describes it by sending any prescribed vertex to another via an automorphism.",
+      "hypotheses": "This obligation applies to every finite simple connected graph satisfying the full core hypothesis.",
+      "nonvacuity": "The complete graph on two vertices has ordered pairs with distinct entries that are exchanged by its transposition.",
+      "quantifiers": "Every ordered vertex pair has an existential automorphism within the pair quantifiers, so the choice may depend on the pair.",
+      "scope_and_credit": "The frozen proposition is the positive answer to the question of Pandey and Patra. A counterexample would establish its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9428d398d62258b89c8dcb29b70913043a08e1070a48ea122edfe9fa114d32d",
+  "repository": "lean4human/L4H-20261212-001211-BCAF-FullSubgraphCoreImpliesVertexTransitivity",
+  "reviewer_operation": "site-review-B6pyh-HAOmjs4gdaHdHO1V_aL9Zs65-W-mJUdyIl_Zg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph fixes the graph class. Definition 3.23 supplies the count and its maximizer set. The proof of Theorem 3.26 confirms that the counted subgraphs carry both vertex and edge sets. The separately numbered Question 3.27 supplies the full core premise and vertex transitivity conclusion. The frozen source and Lean express each obligation over the entire graph class, allowing every finite order permitted by connectedness.",
+  "source_digest": "71235982c7220829964cd1db57e86d8c6a425d2c2ca6e157c76a7b93bbff2db4",
+  "target_id": "proposition"
+}
