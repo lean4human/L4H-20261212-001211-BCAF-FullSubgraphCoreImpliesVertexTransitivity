@@ -24,6 +24,30 @@
           "value": "此问考察各顶点的连通子图计数相等时，图的自同构群是否必在顶点集上只有一个轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness supplies nonemptiness. A singleton is included and has a full core. An ordered pair with identical entries admits the identity automorphism.",
+        "correspondence": {
+          "conclusion": "For each ordered pair of vertices a graph automorphism can be chosen to send the first vertex to the second.",
+          "correspondence": "The natural cardinality of the connected subgraph subtype supplies the count. The maximizer comprehension is equated with the full vertex set and the final quantifiers express transitivity.",
+          "definitions": "Definition 3.23 counts actual connected subgraphs containing a vertex and takes all vertices with maximal count. A graph automorphism is a graph isomorphism from the graph to itself.",
+          "hypotheses": "The opening convention gives finite simple connected undirected graphs. The full subgraph core condition asserts maximal count at every vertex.",
+          "reviewer": "site-review-B6pyh-HAOmjs4gdaHdHO1V_aL9Zs65-W-mJUdyIl_Zg",
+          "scope": "The audit covers the full separately numbered question of Pandey and Patra, together with its definition and domain. Their preceding theorem establishes the converse of the frozen implication.",
+          "source_statement": "Question 3.27 on printed and PDF page nine asks whether a connected graph whose subgraph core is its entire vertex set must be vertex transitive."
+        },
+        "dependencies": "The source is the opening of Section One and Definition 3.23 with Question 3.27 in Section Three. The declaration uses Mathlib for simple graphs, subgraphs, cardinality, sets, and graph isomorphisms.",
+        "domains": "The ambient vertex type is finite and the undirected simple graph is connected. The type of its subgraphs through a vertex is finite because the choices of vertex sets and edge sets are both finite. The declaration uses the base universe. Every finite graph admits a relabeling on a finite ordinal in this universe, which preserves the counted subgraphs and the automorphism condition.",
+        "evidence": {
+          "audit_sha256": "43d602413a0376ee0a1dd66388d217c7b788b9a04d92853ab6da024483944d22",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e9428d398d62258b89c8dcb29b70913043a08e1070a48ea122edfe9fa114d32d"
+        },
+        "nonvacuity": "The two vertex complete graph has a full core because both vertices lie in exactly two connected subgraphs. Its automorphisms include the exchange of distinct vertices.",
+        "preparer": "site-publication-faeee5ca7ed7242842985ea357e4097b09469b01",
+        "reviewer": "site-review-B6pyh-HAOmjs4gdaHdHO1V_aL9Zs65-W-mJUdyIl_Zg",
+        "source_sha256": "71235982c7220829964cd1db57e86d8c6a425d2c2ca6e157c76a7b93bbff2db4",
+        "target_digest": "ec122d39095d4c5b646211726c8c3a445128b84b6b5169df52d600d0ed8d23bc"
+      },
       "source": {
         "authors": [
           "Dinesh Pandey",
@@ -35,7 +59,7 @@
         "revision": "faeee5ca7ed7242842985ea357e4097b09469b01",
         "sha256": "71235982c7220829964cd1db57e86d8c6a425d2c2ca6e157c76a7b93bbff2db4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec122d39095d4c5b646211726c8c3a445128b84b6b5169df52d600d0ed8d23bc"
     }
   }
