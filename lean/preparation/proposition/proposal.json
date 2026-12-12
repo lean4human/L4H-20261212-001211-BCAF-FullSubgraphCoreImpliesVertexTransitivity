@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple connected undirected graph.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $v\\in V(G)$, let $f_G(v)$ be the number of connected subgraphs of $G$ containing $v$.",
+      "id": "subgraph-count",
+      "lean_fragment": "let subgraphNumber : V → ℕ := fun v =>\n      Nat.card {H : G.Subgraph // H.Connected ∧ v ∈ H.verts}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count actual connected subgraphs, including single-vertex subgraphs. Distinct choices of edges on the same vertex set count separately.",
+      "id": "counting-convention",
+      "lean_fragment": "Nat.card {H : G.Subgraph // H.Connected ∧ v ∈ H.verts}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the subgraph core by\n$$\nS_c(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ f_G(w)\\le f_G(v)\\}.\n$$",
+      "id": "core-definition",
+      "lean_fragment": "({v : V | ∀ w : V, subgraphNumber w ≤ subgraphNumber v} : Set V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $S_c(G)=V(G)$, must $G$ be vertex transitive?",
+      "id": "full-core-premise",
+      "lean_fragment": "({v : V | ∀ w : V, subgraphNumber w ≤ subgraphNumber v} : Set V) = Set.univ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, must there be, for every pair $u,v\\in V(G)$, an automorphism $\\sigma$ of $G$ with $\\sigma(u)=v$? Prove the implication or give a counterexample.",
+      "id": "vertex-transitivity",
+      "lean_fragment": "∀ u v : V, ∃ σ : SimpleGraph.Iso G G, σ u = v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-faeee5ca7ed7242842985ea357e4097b09469b01",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts connected subgraphs through each vertex with their actual edge sets, takes all maximizers, and records the proposed implication for every finite simple connected undirected graph.",
+      "credit": "Dinesh Pandey and Kamal Lochan Patra posed the question in Some new central parts of connected graphs in 2021. Their preceding theorem proves that vertex transitivity gives the full subgraph core.",
+      "motivation": "Pandey and Patra showed that vertex transitivity makes the connected subgraph count the same at every vertex. They asked whether equal counts force all the vertices to lie in one automorphism orbit.",
+      "statement": "Let $G$ be a finite simple connected undirected graph. For $v\\in V(G)$, let $f_G(v)$ be the number of connected subgraphs of $G$ containing $v$. Define the subgraph core by\n$$\nS_c(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ f_G(w)\\le f_G(v)\\}.\n$$\nIf $S_c(G)=V(G)$, must $G$ be vertex transitive? That is, must there be, for every pair $u,v\\in V(G)$, an automorphism $\\sigma$ of $G$ with $\\sigma(u)=v$? Prove the implication or give a counterexample.",
+      "title": "Does a full subgraph core imply vertex transitivity?"
+    },
+    "zh": {
+      "contribution": "形式化按实际边集计入经过各顶点的连通子图，取全部计数最大点，并将作者所问的蕴含表述在每个有限简单连通无向图上。",
+      "credit": "Dinesh Pandey 与 Kamal Lochan Patra 在二零二一年的《连通图的一些新中心部分》中提出此问，并在紧邻的定理中证明顶点传递性推出子图核心为全体顶点。",
+      "motivation": "Pandey 与 Patra 证明顶点传递图中各顶点的连通子图数相同，随后追问计数相同是否足以使全部顶点处在同一个自同构轨道。",
+      "statement": "设 $G$ 为有限简单连通无向图。对每个 $v\\in V(G)$，记 $f_G(v)$ 为 $G$ 中包含 $v$ 的连通子图数。定义子图核心为\n$$\nS_c(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ f_G(w)\\le f_G(v)\\}.\n$$\n若 $S_c(G)=V(G)$，则 $G$ 是否必为顶点传递图？也就是说，对任意一对顶点 $u,v\\in V(G)$，是否必存在 $G$ 的一个自同构 $\\sigma$，使得 $\\sigma(u)=v$？请证明此蕴含或给出反例。",
+      "title": "子图核心等于全体顶点时，图是否顶点传递？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001211-BCAF-FullSubgraphCoreImpliesVertexTransitivity",
+  "review_scope": {
+    "boundary_cases": "Connectedness supplies nonemptiness. A singleton is included and has a full core. An ordered pair with identical entries admits the identity automorphism.",
+    "correspondence": {
+      "conclusion": "For each ordered pair of vertices a graph automorphism can be chosen to send the first vertex to the second.",
+      "correspondence": "The natural cardinality of the connected subgraph subtype supplies the count. The maximizer comprehension is equated with the full vertex set and the final quantifiers express transitivity.",
+      "definitions": "Definition 3.23 counts actual connected subgraphs containing a vertex and takes all vertices with maximal count. A graph automorphism is a graph isomorphism from the graph to itself.",
+      "hypotheses": "The opening convention gives finite simple connected undirected graphs. The full subgraph core condition asserts maximal count at every vertex.",
+      "reviewer": "site-review-B6pyh-HAOmjs4gdaHdHO1V_aL9Zs65-W-mJUdyIl_Zg",
+      "scope": "The audit covers the full separately numbered question of Pandey and Patra, together with its definition and domain. Their preceding theorem establishes the converse of the frozen implication.",
+      "source_statement": "Question 3.27 on printed and PDF page nine asks whether a connected graph whose subgraph core is its entire vertex set must be vertex transitive."
+    },
+    "dependencies": "The source is the opening of Section One and Definition 3.23 with Question 3.27 in Section Three. The declaration uses Mathlib for simple graphs, subgraphs, cardinality, sets, and graph isomorphisms.",
+    "domains": "The ambient vertex type is finite and the undirected simple graph is connected. The type of its subgraphs through a vertex is finite because the choices of vertex sets and edge sets are both finite. The declaration uses the base universe. Every finite graph admits a relabeling on a finite ordinal in this universe, which preserves the counted subgraphs and the automorphism condition.",
+    "nonvacuity": "The two vertex complete graph has a full core because both vertices lie in exactly two connected subgraphs. Its automorphisms include the exchange of distinct vertices.",
+    "preparer": "site-publication-faeee5ca7ed7242842985ea357e4097b09469b01",
+    "reviewer": "site-review-B6pyh-HAOmjs4gdaHdHO1V_aL9Zs65-W-mJUdyIl_Zg",
+    "source_sha256": "71235982c7220829964cd1db57e86d8c6a425d2c2ca6e157c76a7b93bbff2db4",
+    "target_digest": "ec122d39095d4c5b646211726c8c3a445128b84b6b5169df52d600d0ed8d23bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dinesh Pandey",
+      "Kamal Lochan Patra"
+    ],
+    "locator": "Section Three, subsection Two, printed and PDF page Nine, Question Three dot Twenty-Seven and Definition Three dot Twenty-Three.",
+    "path": "README.md",
+    "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed this question in the cited paper. In the preceding theorem they proved that vertex transitivity implies that the subgraph core is the entire vertex set.\nDinesh Pandey 与 Kamal Lochan Patra 在所引论文中提出此问，并在紧接此问之前的定理中证明顶点传递性蕴含子图核心为全体顶点。",
+    "revision": "faeee5ca7ed7242842985ea357e4097b09469b01",
+    "sha256": "71235982c7220829964cd1db57e86d8c6a425d2c2ca6e157c76a7b93bbff2db4"
+  },
+  "source_digest": "71235982c7220829964cd1db57e86d8c6a425d2c2ca6e157c76a7b93bbff2db4",
+  "sources": {
+    "README.md": {
+      "sha256": "71235982c7220829964cd1db57e86d8c6a425d2c2ca6e157c76a7b93bbff2db4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →\n    let subgraphNumber : V → ℕ := fun v =>\n      Nat.card {H : G.Subgraph // H.Connected ∧ v ∈ H.verts}\n    ({v : V | ∀ w : V, subgraphNumber w ≤ subgraphNumber v} : Set V) = Set.univ →\n      ∀ u v : V, ∃ σ : SimpleGraph.Iso G G, σ u = v\n",
+    "state": "preparing",
+    "target_digest": "ec122d39095d4c5b646211726c8c3a445128b84b6b5169df52d600d0ed8d23bc"
+  },
+  "target_id": "proposition"
+}
