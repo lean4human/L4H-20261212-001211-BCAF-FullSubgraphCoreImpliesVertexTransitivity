@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001211-BCAF-FullSubgraphCoreImpliesVertexTransitivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple connected undirected graph. For $v\\in V(G)$, let $f_G(v)$ be the number of connected subgraphs of $G$ containing $v$. Define the subgraph core by\n$$\nS_c(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ f_G(w)\\le f_G(v)\\}.\n$$\nIf $S_c(G)=V(G)$, must $G$ be vertex transitive? That is, must there be, for every pair $u,v\\in V(G)$, an automorphism $\\sigma$ of $G$ with $\\sigma(u)=v$? Prove the implication or give a counterexample.",
+          "title": "Does a full subgraph core imply vertex transitivity?",
+          "value": "This asks whether equality of the connected-subgraph counts at all vertices forces a single orbit under the graph automorphism group."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限简单连通无向图。对每个 $v\\in V(G)$，记 $f_G(v)$ 为 $G$ 中包含 $v$ 的连通子图数。定义子图核心为\n$$\nS_c(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ f_G(w)\\le f_G(v)\\}.\n$$\n若 $S_c(G)=V(G)$，则 $G$ 是否必为顶点传递图？也就是说，对任意一对顶点 $u,v\\in V(G)$，是否必存在 $G$ 的一个自同构 $\\sigma$，使得 $\\sigma(u)=v$？请证明此蕴含或给出反例。",
+          "title": "子图核心等于全体顶点时，图是否顶点传递？",
+          "value": "此问考察各顶点的连通子图计数相等时，图的自同构群是否必在顶点集上只有一个轨道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dinesh Pandey",
+          "Kamal Lochan Patra"
+        ],
+        "locator": "Section Three, subsection Two, printed and PDF page Nine, Question Three dot Twenty-Seven and Definition Three dot Twenty-Three.",
+        "path": "README.md",
+        "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed this question in the cited paper. In the preceding theorem they proved that vertex transitivity implies that the subgraph core is the entire vertex set.\nDinesh Pandey 与 Kamal Lochan Patra 在所引论文中提出此问，并在紧接此问之前的定理中证明顶点传递性蕴含子图核心为全体顶点。",
+        "revision": "faeee5ca7ed7242842985ea357e4097b09469b01",
+        "sha256": "71235982c7220829964cd1db57e86d8c6a425d2c2ca6e157c76a7b93bbff2db4"
+      },
+      "state": "preparing",
+      "target_digest": "ec122d39095d4c5b646211726c8c3a445128b84b6b5169df52d600d0ed8d23bc"
+    }
+  }
 }
